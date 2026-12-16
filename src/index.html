@@ -23,6 +23,76 @@
     ></div>
 
     <main class="relative flex h-dvh flex-col">
+      <header
+        class="relative z-40 flex items-center justify-between px-6 py-5 sm:px-10"
+      >
+        <div class="flex items-center gap-3">
+          <span
+            class="grid size-10 -rotate-6 place-items-center rounded-xl bg-(--ink) text-lg text-(--tint) shadow-lg transition-colors duration-700"
+          >
+            <i class="fa-solid fa-swatchbook" aria-hidden="true"></i>
+          </span>
+          <h1 class="text-xl font-black tracking-tight">Designo Dex</h1>
+        </div>
+        <p
+          class="hidden items-center gap-1.5 text-sm font-medium opacity-70 sm:flex"
+        >
+          <kbd
+            class="grid size-6 place-items-center rounded-md border border-current/30 font-sans text-xs"
+            >←</kbd
+          >
+          <kbd
+            class="grid size-6 place-items-center rounded-md border border-current/30 font-sans text-xs"
+            >→</kbd
+          >
+          to browse
+        </p>
+      </header>
+
+      <section id="intro" class="relative z-40 px-6 text-center">
+        <p class="font-mono text-sm font-semibold tracking-wider opacity-60">
+          No. <span id="dex-number">001</span> / 008
+        </p>
+        <h2 class="mt-1 text-4xl font-black tracking-tight sm:text-6xl">
+          <span id="style-name" class="sr-only">Neumorphism</span>
+          <span id="style-letters" aria-hidden="true">Neumorphism</span>
+        </h2>
+        <p id="style-tagline" class="mt-2 text-sm opacity-70 sm:text-base">
+          Soft, extruded shapes lit by a single light
+        </p>
+      </section>
+
+      <nav
+        aria-label="Browse styles"
+        class="relative z-40 flex items-center justify-center gap-4 px-6 pt-4 pb-8"
+      >
+        <button
+          type="button"
+          id="prev"
+          aria-label="Previous style"
+          class="grid size-12 place-items-center rounded-full bg-white text-gray-900 shadow-lg shadow-black/10 transition hover:-translate-x-0.5 active:scale-90"
+        >
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <button
+          type="button"
+          id="shuffle"
+          class="flex h-12 items-center gap-2.5 rounded-full bg-(--ink) px-7 font-bold text-(--tint) shadow-lg shadow-black/15 transition-[background-color,color,scale] duration-700 active:scale-95"
+        >
+          <span id="shuffle-icon" class="inline-block"
+            ><i class="fa-solid fa-shuffle" aria-hidden="true"></i
+          ></span>
+          Shuffle
+        </button>
+        <button
+          type="button"
+          id="next"
+          aria-label="Next style"
+          class="grid size-12 place-items-center rounded-full bg-white text-gray-900 shadow-lg shadow-black/10 transition hover:translate-x-0.5 active:scale-90"
+        >
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+      </nav>
     </main>
   </body>
 </html>
