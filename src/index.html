@@ -69,7 +69,7 @@
         id="deck"
         aria-roledescription="carousel"
         aria-label="Design styles"
-        class="relative min-h-0 flex-1 *:absolute *:top-1/2 *:left-1/2 *:w-11/12 *:max-w-sm lg:*:max-w-md *:-translate-1/2 *:transition-[left,top,scale,rotate,filter,opacity] *:duration-900 *:ease-(--spring) *:motion-reduce:transition-none *:data-[slot=front]:z-30 *:data-[slot=hidden]:pointer-events-none *:data-[slot=hidden]:scale-30 *:data-[slot=hidden]:opacity-0 *:data-[slot=hidden]:blur-lg *:data-[slot=next]:top-1/5 *:data-[slot=next]:left-7/8 *:data-[slot=next]:z-20 *:data-[slot=next]:scale-55 *:data-[slot=next]:rotate-8 *:data-[slot=next]:opacity-85 *:data-[slot=next]:blur-sm *:data-[slot=next2]:top-5/6 *:data-[slot=next2]:left-5/6 *:data-[slot=next2]:z-10 *:data-[slot=next2]:scale-45 *:data-[slot=next2]:-rotate-6 *:data-[slot=next2]:opacity-70 *:data-[slot=next2]:blur-md *:data-[slot=prev]:top-1/5 *:data-[slot=prev]:left-1/8 *:data-[slot=prev]:z-20 *:data-[slot=prev]:scale-55 *:data-[slot=prev]:-rotate-8 *:data-[slot=prev]:opacity-85 *:data-[slot=prev]:blur-sm *:data-[slot=prev2]:top-5/6 *:data-[slot=prev2]:left-1/6 *:data-[slot=prev2]:z-10 *:data-[slot=prev2]:scale-45 *:data-[slot=prev2]:rotate-6 *:data-[slot=prev2]:opacity-70 *:data-[slot=prev2]:blur-md"
+        class="relative min-h-0 flex-1 *:absolute *:top-1/2 *:left-1/2 *:w-11/12 *:max-w-sm lg:*:max-w-md *:-translate-1/2 *:transition-[left,top,scale,rotate,filter,opacity] *:duration-900 *:ease-(--spring) *:motion-reduce:transition-none *:data-[slot=front]:z-30 *:data-[slot=gather]:z-20 *:data-[slot=gather]:scale-75 *:data-[slot=gather]:rotate-(--tilt) *:data-[slot=hidden]:pointer-events-none *:data-[slot=hidden]:scale-30 *:data-[slot=hidden]:opacity-0 *:data-[slot=hidden]:blur-lg *:data-[slot=next]:top-1/5 *:data-[slot=next]:left-7/8 *:data-[slot=next]:z-20 *:data-[slot=next]:scale-55 *:data-[slot=next]:rotate-8 *:data-[slot=next]:opacity-85 *:data-[slot=next]:blur-sm *:data-[slot=next2]:top-5/6 *:data-[slot=next2]:left-5/6 *:data-[slot=next2]:z-10 *:data-[slot=next2]:scale-45 *:data-[slot=next2]:-rotate-6 *:data-[slot=next2]:opacity-70 *:data-[slot=next2]:blur-md *:data-[slot=prev]:top-1/5 *:data-[slot=prev]:left-1/8 *:data-[slot=prev]:z-20 *:data-[slot=prev]:scale-55 *:data-[slot=prev]:-rotate-8 *:data-[slot=prev]:opacity-85 *:data-[slot=prev]:blur-sm *:data-[slot=prev2]:top-5/6 *:data-[slot=prev2]:left-1/6 *:data-[slot=prev2]:z-10 *:data-[slot=prev2]:scale-45 *:data-[slot=prev2]:rotate-6 *:data-[slot=prev2]:opacity-70 *:data-[slot=prev2]:blur-md"
       >
         <article
           data-card
@@ -648,9 +648,19 @@
       const styleLetters = document.getElementById("style-letters");
       const styleTagline = document.getElementById("style-tagline");
       const announcer = document.getElementById("announcer");
+      const shuffleIcon = document.getElementById("shuffle-icon");
+      const dealDelays = {
+        hidden: 0,
+        next2: 60,
+        prev2: 60,
+        next: 130,
+        prev: 130,
+        front: 220,
+      };
 
       let order = cards.map((_, index) => index);
       let position = 0;
+      let shuffling = false;
 
       function play(element, keyframes, options) {
         if (reducedMotion.matches) return;
@@ -726,34 +736,87 @@
         );
       }
 
-      function render() {
+      function render({ deal = false } = {}) {
         order.forEach((cardIndex, index) => {
           const card = cards[cardIndex];
           const slot = slotFor((index - position + count) % count);
           const wasFront = card.dataset.slot === "front";
+          const delay = deal ? dealDelays[slot] : 0;
+          card.style.transitionDelay = delay ? `${delay}ms` : "";
           card.dataset.slot = slot;
           card.inert = slot !== "front";
           card.setAttribute("aria-hidden", String(slot !== "front"));
-          if (slot === "front" && !wasFront) popIn(card, 0);
+          if (slot === "front" && !wasFront) popIn(card, delay);
         });
         const frontIndex = order[position];
         showTitle(cards[frontIndex], frontIndex + 1);
       }
 
       function go(step) {
+        if (shuffling) return;
         position = (position + step + count) % count;
         render();
       }
 
+      function shuffled(list) {
+        const copy = [...list];
+        for (let i = copy.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function shuffle() {
+        if (shuffling) return;
+        shuffling = true;
+        const currentFront = order[position];
+        let nextOrder;
+        do {
+          nextOrder = shuffled(order);
+        } while (nextOrder[0] === currentFront);
+        order = nextOrder;
+        position = 0;
+
+        play(shuffleIcon, [{ rotate: "-360deg" }, { rotate: "0deg" }], {
+          duration: 900,
+        });
+        cards.forEach((card) => {
+          const tilt = Math.round(Math.random() * 30 - 15);
+          card.style.setProperty("--tilt", `${tilt}deg`);
+          card.style.transitionDelay = "";
+          card.dataset.slot = "gather";
+          card.inert = true;
+        });
+
+        setTimeout(
+          () => {
+            render({ deal: true });
+            shuffling = false;
+          },
+          reducedMotion.matches ? 0 : 480,
+        );
+      }
+
       document.getElementById("prev").addEventListener("click", () => go(-1));
       document.getElementById("next").addEventListener("click", () => go(1));
+      document
+        .getElementById("shuffle")
+        .addEventListener("click", () => shuffle());
 
       document.addEventListener("keydown", (event) => {
         if (event.key === "ArrowRight") go(1);
         if (event.key === "ArrowLeft") go(-1);
       });
 
-      render();
+      function dealWhenStyled() {
+        if (getComputedStyle(cards[0]).position !== "absolute") {
+          requestAnimationFrame(dealWhenStyled);
+          return;
+        }
+        requestAnimationFrame(() => render({ deal: true }));
+      }
+      dealWhenStyled();
     </script>
   </body>
 </html>
