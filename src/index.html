@@ -48,7 +48,7 @@
             class="grid size-6 place-items-center rounded-md border border-current/30 font-sans text-xs"
             >→</kbd
           >
-          to browse
+          to browse, or click a peeking card
         </p>
       </header>
 
@@ -69,7 +69,7 @@
         id="deck"
         aria-roledescription="carousel"
         aria-label="Design styles"
-        class="relative min-h-0 flex-1 *:absolute *:top-1/2 *:left-1/2 *:w-11/12 *:max-w-sm lg:*:max-w-md *:-translate-1/2 *:transition-[left,top,scale,rotate,filter,opacity] *:duration-900 *:ease-(--spring) *:motion-reduce:transition-none *:data-[slot=front]:z-30 *:data-[slot=gather]:z-20 *:data-[slot=gather]:scale-75 *:data-[slot=gather]:rotate-(--tilt) *:data-[slot=hidden]:pointer-events-none *:data-[slot=hidden]:scale-30 *:data-[slot=hidden]:opacity-0 *:data-[slot=hidden]:blur-lg *:data-[slot=next]:top-1/5 *:data-[slot=next]:left-7/8 *:data-[slot=next]:z-20 *:data-[slot=next]:scale-55 *:data-[slot=next]:rotate-8 *:data-[slot=next]:opacity-85 *:data-[slot=next]:blur-sm *:data-[slot=next2]:top-5/6 *:data-[slot=next2]:left-5/6 *:data-[slot=next2]:z-10 *:data-[slot=next2]:scale-45 *:data-[slot=next2]:-rotate-6 *:data-[slot=next2]:opacity-70 *:data-[slot=next2]:blur-md *:data-[slot=prev]:top-1/5 *:data-[slot=prev]:left-1/8 *:data-[slot=prev]:z-20 *:data-[slot=prev]:scale-55 *:data-[slot=prev]:-rotate-8 *:data-[slot=prev]:opacity-85 *:data-[slot=prev]:blur-sm *:data-[slot=prev2]:top-5/6 *:data-[slot=prev2]:left-1/6 *:data-[slot=prev2]:z-10 *:data-[slot=prev2]:scale-45 *:data-[slot=prev2]:rotate-6 *:data-[slot=prev2]:opacity-70 *:data-[slot=prev2]:blur-md"
+        class="relative min-h-0 flex-1 touch-pan-y *:absolute *:top-1/2 *:left-1/2 *:w-11/12 *:max-w-sm lg:*:max-w-md *:-translate-1/2 *:transition-[left,top,scale,rotate,filter,opacity] *:duration-900 *:ease-(--spring) *:motion-reduce:transition-none *:not-data-[slot=front]:cursor-pointer *:not-data-[slot=front]:select-none *:not-data-[slot=front]:hover:opacity-100 *:not-data-[slot=front]:hover:blur-xs *:data-[slot=front]:z-30 *:data-[slot=gather]:z-20 *:data-[slot=gather]:scale-75 *:data-[slot=gather]:rotate-(--tilt) *:data-[slot=hidden]:pointer-events-none *:data-[slot=hidden]:scale-30 *:data-[slot=hidden]:opacity-0 *:data-[slot=hidden]:blur-lg *:data-[slot=next]:top-1/5 *:data-[slot=next]:left-7/8 *:data-[slot=next]:z-20 *:data-[slot=next]:scale-55 *:data-[slot=next]:rotate-8 *:data-[slot=next]:opacity-85 *:data-[slot=next]:blur-sm *:data-[slot=next2]:top-5/6 *:data-[slot=next2]:left-5/6 *:data-[slot=next2]:z-10 *:data-[slot=next2]:scale-45 *:data-[slot=next2]:-rotate-6 *:data-[slot=next2]:opacity-70 *:data-[slot=next2]:blur-md *:data-[slot=prev]:top-1/5 *:data-[slot=prev]:left-1/8 *:data-[slot=prev]:z-20 *:data-[slot=prev]:scale-55 *:data-[slot=prev]:-rotate-8 *:data-[slot=prev]:opacity-85 *:data-[slot=prev]:blur-sm *:data-[slot=prev2]:top-5/6 *:data-[slot=prev2]:left-1/6 *:data-[slot=prev2]:z-10 *:data-[slot=prev2]:scale-45 *:data-[slot=prev2]:rotate-6 *:data-[slot=prev2]:opacity-70 *:data-[slot=prev2]:blur-md"
       >
         <article
           data-card
@@ -803,6 +803,33 @@
       document
         .getElementById("shuffle")
         .addEventListener("click", () => shuffle());
+
+      deck.addEventListener("click", (event) => {
+        const demoButton = event.target.closest("[data-body] button");
+        if (demoButton) {
+          play(demoButton, [{ scale: "0.8" }, { scale: "1" }], {
+            duration: 700,
+          });
+          return;
+        }
+        const card = event.target.closest("[data-card]");
+        if (!card || shuffling) return;
+        const slot = card.dataset.slot;
+        if (slot === "front" || slot === "hidden") return;
+        position = order.indexOf(cards.indexOf(card));
+        render();
+      });
+
+      let swipeStart = null;
+      deck.addEventListener("pointerdown", (event) => {
+        if (event.pointerType !== "mouse") swipeStart = event.clientX;
+      });
+      deck.addEventListener("pointerup", (event) => {
+        if (swipeStart === null) return;
+        const distance = event.clientX - swipeStart;
+        swipeStart = null;
+        if (Math.abs(distance) > 50) go(distance < 0 ? 1 : -1);
+      });
 
       document.addEventListener("keydown", (event) => {
         if (event.key === "ArrowRight") go(1);
