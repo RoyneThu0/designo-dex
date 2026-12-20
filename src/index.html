@@ -73,6 +73,8 @@
           data-slot="hidden"
           data-name="Neumorphism"
           data-tagline="Soft, extruded shapes lit by a single light"
+          data-tint="#e3e8ef"
+          data-ink="#344054"
           aria-roledescription="slide"
           aria-label="Neumorphism"
         >
@@ -133,6 +135,8 @@
           data-slot="hidden"
           data-name="Neo-brutalism"
           data-tagline="Thick outlines, hard shadows, zero apologies"
+          data-tint="#ffeaa0"
+          data-ink="#111111"
           aria-roledescription="slide"
           aria-label="Neo-brutalism"
         >
@@ -190,6 +194,8 @@
           data-slot="hidden"
           data-name="Glassmorphism"
           data-tagline="Frosted panels floating over vivid colour"
+          data-tint="#e7e1ff"
+          data-ink="#2e1065"
           aria-roledescription="slide"
           aria-label="Glassmorphism"
         >
@@ -261,6 +267,8 @@
           data-slot="hidden"
           data-name="Claymorphism"
           data-tagline="Puffy, squishable shapes you want to poke"
+          data-tint="#fde4ef"
+          data-ink="#7a2852"
           aria-roledescription="slide"
           aria-label="Claymorphism"
         >
@@ -321,6 +329,8 @@
           data-slot="hidden"
           data-name="Skeuomorphism"
           data-tagline="Leather, metal and gloss borrowed from real objects"
+          data-tint="#eee3cf"
+          data-ink="#3b2a1a"
           aria-roledescription="slide"
           aria-label="Skeuomorphism"
         >
@@ -389,6 +399,8 @@
           data-slot="hidden"
           data-name="Swiss minimalism"
           data-tagline="A strict grid, one typeface and a single red"
+          data-tint="#f1f0ec"
+          data-ink="#111111"
           aria-roledescription="slide"
           aria-label="Swiss minimalism"
         >
@@ -450,6 +462,8 @@
           data-slot="hidden"
           data-name="Y2K"
           data-tagline="Chrome, sparkles and the future as seen from 1999"
+          data-tint="#dff2ff"
+          data-ink="#3b1d6e"
           aria-roledescription="slide"
           aria-label="Y2K"
         >
@@ -519,6 +533,8 @@
           data-slot="hidden"
           data-name="Cyberpunk"
           data-tagline="Glowing edges and terminal type after dark"
+          data-tint="#1b1733"
+          data-ink="#f5f3ff"
           aria-roledescription="slide"
           aria-label="Cyberpunk"
         >
@@ -639,7 +655,9 @@
       }
 
       function showTitle(card, number) {
-        const { name, tagline } = card.dataset;
+        const { name, tagline, tint, ink } = card.dataset;
+        document.body.style.setProperty("--tint", tint);
+        document.body.style.setProperty("--ink", ink);
         dexNumber.textContent = String(number).padStart(3, "0");
         styleName.textContent = name;
         styleTagline.textContent = tagline;
