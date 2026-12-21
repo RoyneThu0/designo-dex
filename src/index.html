@@ -54,7 +54,8 @@
 
       <section id="intro" class="relative z-40 px-6 text-center">
         <p class="font-mono text-sm font-semibold tracking-wider opacity-60">
-          No. <span id="dex-number">001</span> / 008
+          No. <span id="dex-number">001</span> /
+          <span id="dex-total">008</span>
         </p>
         <h2 class="mt-1 text-4xl font-black tracking-tight sm:text-6xl">
           <span id="style-name" class="sr-only">Neumorphism</span>
@@ -644,6 +645,7 @@
       const cards = [...deck.querySelectorAll("[data-card]")];
       const count = cards.length;
       const dexNumber = document.getElementById("dex-number");
+      const dexTotal = document.getElementById("dex-total");
       const styleName = document.getElementById("style-name");
       const styleLetters = document.getElementById("style-letters");
       const styleTagline = document.getElementById("style-tagline");
@@ -658,6 +660,7 @@
         front: 220,
       };
 
+      dexTotal.textContent = String(count).padStart(3, "0");
       let order = cards.map((_, index) => index);
       let position = 0;
       let shuffling = false;
