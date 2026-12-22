@@ -14,6 +14,11 @@ A pocket guide to web design styles. Each style lives in its own little browser 
 | 006 | Swiss minimalism | A strict grid, one typeface and a single red         |
 | 007 | Y2K              | Chrome, sparkles and the future as seen from 1999    |
 | 008 | Cyberpunk        | Glowing edges and terminal type after dark           |
+| 009 | Memphis          | Squiggles, confetti and clashing pastels from the 80s |
+| 010 | Bento grid       | Tidy tiles of every size, packed like a lunch box     |
+| 011 | Web 1.0          | Starry tiles, scrolling text and a hit counter        |
+| 012 | Pixel art        | Chunky pixels and stepped corners from the cartridge era |
+| 013 | Aurora           | Glowing gradients drifting behind crisp, calm type    |
 
 ## Controls
 
@@ -42,4 +47,5 @@ Then open <http://localhost:8000>.
 ## Credits
 
 - Images: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT)
+- Pixel icons: [Pixelarticons](https://pixelarticons.com) (MIT), served by [Iconify](https://iconify.design)
 - Icons: [Font Awesome Free](https://fontawesome.com)
