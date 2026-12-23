@@ -104,32 +104,132 @@
             </div>
             <div
               data-body
-              class="min-h-0 flex-1 overflow-y-auto flex flex-col items-center px-6 pt-4 pb-6 text-center"
+              class="group grid min-h-0 flex-1 gap-6 overflow-y-auto sm:grid-cols-5 px-4 pt-4 pb-6 sm:px-6"
             >
               <div
-                data-pop
-                class="grid size-28 place-items-center rounded-full shadow-[inset_0.5rem_0.5rem_1rem_#a3b1c6,inset_-0.5rem_-0.5rem_1rem_#ffffff]"
+                class="flex flex-col items-center justify-center text-center sm:col-span-2"
               >
-                <img
-                  src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Light%20bulb/3D/light_bulb_3d.png"
-                  alt=""
-                  class="size-16"
-                />
+                <div
+                  data-pop
+                  class="grid size-28 place-items-center rounded-full shadow-[inset_0.5rem_0.5rem_1rem_#a3b1c6,inset_-0.5rem_-0.5rem_1rem_#ffffff]"
+                >
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Light%20bulb/3D/light_bulb_3d.png"
+                    alt=""
+                    class="size-16 opacity-50 grayscale transition duration-500 group-has-[#lamp-button[aria-pressed=true]]:opacity-100 group-has-[#lamp-button[aria-pressed=true]]:drop-shadow-[0_0_1.25rem_#fbbf24] group-has-[#lamp-button[aria-pressed=true]]:grayscale-0"
+                  />
+                </div>
+                <h3 data-pop class="mt-5 text-2xl font-bold text-slate-600">
+                  Soft as a cloud
+                </h3>
+                <p class="mt-2 text-sm/6 text-slate-500">
+                  Shapes rise out of the surface itself, shaded by one soft
+                  light from the top left.
+                </p>
+                <button
+                  type="button"
+                  data-pop
+                  id="lamp-button"
+                  aria-pressed="false"
+                  class="mt-5 rounded-full px-7 py-3 text-sm font-semibold text-slate-600 bg-[#e0e5ec] shadow-[0.375rem_0.375rem_0.75rem_#a3b1c6,-0.375rem_-0.375rem_0.75rem_#ffffff] transition-[box-shadow,color] duration-300 ease-out hover:text-indigo-500 active:shadow-[inset_0.25rem_0.25rem_0.5rem_#a3b1c6,inset_-0.25rem_-0.25rem_0.5rem_#ffffff] aria-pressed:shadow-[inset_0.25rem_0.25rem_0.5rem_#a3b1c6,inset_-0.25rem_-0.25rem_0.5rem_#ffffff] aria-pressed:text-indigo-500"
+                >
+                  Light switch
+                </button>
               </div>
-              <h3 data-pop class="mt-5 text-2xl font-bold text-slate-600">
-                Soft as a cloud
-              </h3>
-              <p class="mt-2 text-sm/6 text-slate-500">
-                Shapes rise out of the surface itself, shaded by one soft light
-                from the top left.
-              </p>
-              <button
-                type="button"
-                data-pop
-                class="mt-5 rounded-full bg-[#e0e5ec] px-7 py-3 text-sm font-semibold text-indigo-500 shadow-[0.375rem_0.375rem_0.75rem_#a3b1c6,-0.375rem_-0.375rem_0.75rem_#ffffff] transition-shadow active:shadow-[inset_0.25rem_0.25rem_0.5rem_#a3b1c6,inset_-0.25rem_-0.25rem_0.5rem_#ffffff]"
+              <div
+                class="grid grid-cols-2 content-center gap-5 sm:col-span-3 text-slate-600"
               >
-                Switch on
-              </button>
+                <label
+                  data-pop
+                  class="col-span-2 flex items-center gap-3 rounded-full px-5 py-3 text-sm shadow-[inset_0.25rem_0.25rem_0.5rem_#a3b1c6,inset_-0.25rem_-0.25rem_0.5rem_#ffffff]"
+                  ><i
+                    class="fa-solid fa-magnifying-glass text-slate-400"
+                    aria-hidden="true"
+                  ></i
+                  ><input
+                    type="search"
+                    aria-label="Search rooms"
+                    placeholder="Search rooms"
+                    class="min-w-0 flex-1 bg-transparent outline-none placeholder:text-slate-500"
+                /></label>
+                <label
+                  data-pop
+                  class="flex cursor-pointer items-center justify-between rounded-2xl p-3 text-sm sm:p-4 font-semibold shadow-[0.375rem_0.375rem_0.75rem_#a3b1c6,-0.375rem_-0.375rem_0.75rem_#ffffff]"
+                  >Heating<input
+                    type="checkbox"
+                    checked
+                    class="relative h-7 w-13 shrink-0 cursor-pointer appearance-none rounded-full shadow-[inset_0.25rem_0.25rem_0.5rem_#a3b1c6,inset_-0.25rem_-0.25rem_0.5rem_#ffffff] before:absolute before:top-1 before:left-1 before:size-5 before:rounded-full before:bg-[#e0e5ec] before:shadow-[0.125rem_0.125rem_0.25rem_#a3b1c6,-0.0625rem_-0.0625rem_0.125rem_#ffffff] before:transition-[translate,background-color] before:duration-300 checked:before:translate-x-6 checked:before:bg-indigo-400"
+                /></label>
+                <label
+                  data-pop
+                  class="flex cursor-pointer items-center justify-between rounded-2xl p-3 text-sm sm:p-4 font-semibold shadow-[0.375rem_0.375rem_0.75rem_#a3b1c6,-0.375rem_-0.375rem_0.75rem_#ffffff]"
+                  >Blinds<input
+                    type="checkbox"
+                    class="relative h-7 w-13 shrink-0 cursor-pointer appearance-none rounded-full shadow-[inset_0.25rem_0.25rem_0.5rem_#a3b1c6,inset_-0.25rem_-0.25rem_0.5rem_#ffffff] before:absolute before:top-1 before:left-1 before:size-5 before:rounded-full before:bg-[#e0e5ec] before:shadow-[0.125rem_0.125rem_0.25rem_#a3b1c6,-0.0625rem_-0.0625rem_0.125rem_#ffffff] before:transition-[translate,background-color] before:duration-300 checked:before:translate-x-6 checked:before:bg-indigo-400"
+                /></label>
+                <label
+                  data-pop
+                  class="col-span-2 flex items-center gap-4 rounded-2xl p-3 text-sm sm:p-4 font-semibold shadow-[0.375rem_0.375rem_0.75rem_#a3b1c6,-0.375rem_-0.375rem_0.75rem_#ffffff]"
+                  >Brightness<input
+                    type="range"
+                    value="60"
+                    class="h-3 flex-1 cursor-pointer appearance-none rounded-full shadow-[inset_0.25rem_0.25rem_0.5rem_#a3b1c6,inset_-0.25rem_-0.25rem_0.5rem_#ffffff] [&::-moz-range-thumb]:size-6 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-indigo-400 [&::-webkit-slider-thumb]:size-6 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#e0e5ec] [&::-webkit-slider-thumb]:shadow-[0.125rem_0.125rem_0.375rem_#a3b1c6,-0.125rem_-0.125rem_0.375rem_#ffffff,inset_0_0_0_0.375rem_#e0e5ec,inset_0_0_0_1rem_var(--color-indigo-400)]"
+                /></label>
+                <div
+                  data-pop
+                  class="flex flex-col items-center justify-center rounded-3xl p-3 sm:p-4 shadow-[0.375rem_0.375rem_0.75rem_#a3b1c6,-0.375rem_-0.375rem_0.75rem_#ffffff]"
+                >
+                  <div
+                    class="grid size-24 place-items-center rounded-full bg-[conic-gradient(var(--color-indigo-400)_72%,transparent_0)] p-2 shadow-[inset_0.25rem_0.25rem_0.5rem_#a3b1c6,inset_-0.25rem_-0.25rem_0.5rem_#ffffff]"
+                  >
+                    <span
+                      class="grid size-full place-items-center rounded-full bg-[#e0e5ec] text-xl font-bold"
+                      >72%</span
+                    >
+                  </div>
+                  <p class="mt-3 text-sm font-medium text-slate-500">
+                    Humidity
+                  </p>
+                </div>
+                <div
+                  data-pop
+                  class="flex flex-col justify-between rounded-3xl p-3 sm:p-4 shadow-[0.375rem_0.375rem_0.75rem_#a3b1c6,-0.375rem_-0.375rem_0.75rem_#ffffff]"
+                >
+                  <div>
+                    <p class="text-sm font-bold">Slow Morning</p>
+                    <p class="text-xs text-slate-500">The Soft Edges</p>
+                  </div>
+                  <div
+                    class="h-2 rounded-full shadow-[inset_0.25rem_0.25rem_0.5rem_#a3b1c6,inset_-0.25rem_-0.25rem_0.5rem_#ffffff]"
+                  >
+                    <div class="h-full w-2/3 rounded-full bg-indigo-400"></div>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <button
+                      type="button"
+                      aria-label="Previous track"
+                      class="grid size-8 sm:size-9 place-items-center rounded-full text-xs bg-[#e0e5ec] shadow-[0.375rem_0.375rem_0.75rem_#a3b1c6,-0.375rem_-0.375rem_0.75rem_#ffffff] transition-[box-shadow,color] duration-300 ease-out hover:text-indigo-500 active:shadow-[inset_0.25rem_0.25rem_0.5rem_#a3b1c6,inset_-0.25rem_-0.25rem_0.5rem_#ffffff] aria-pressed:shadow-[inset_0.25rem_0.25rem_0.5rem_#a3b1c6,inset_-0.25rem_-0.25rem_0.5rem_#ffffff] aria-pressed:text-indigo-500"
+                    >
+                      <i class="fa-solid fa-backward" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Play"
+                      aria-pressed="false"
+                      class="grid size-11 sm:size-12 place-items-center rounded-full bg-[#e0e5ec] shadow-[0.375rem_0.375rem_0.75rem_#a3b1c6,-0.375rem_-0.375rem_0.75rem_#ffffff] transition-[box-shadow,color] duration-300 ease-out hover:text-indigo-500 active:shadow-[inset_0.25rem_0.25rem_0.5rem_#a3b1c6,inset_-0.25rem_-0.25rem_0.5rem_#ffffff] aria-pressed:shadow-[inset_0.25rem_0.25rem_0.5rem_#a3b1c6,inset_-0.25rem_-0.25rem_0.5rem_#ffffff] aria-pressed:text-indigo-500"
+                    >
+                      <i class="fa-solid fa-play" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Next track"
+                      class="grid size-8 sm:size-9 place-items-center rounded-full text-xs bg-[#e0e5ec] shadow-[0.375rem_0.375rem_0.75rem_#a3b1c6,-0.375rem_-0.375rem_0.75rem_#ffffff] transition-[box-shadow,color] duration-300 ease-out hover:text-indigo-500 active:shadow-[inset_0.25rem_0.25rem_0.5rem_#a3b1c6,inset_-0.25rem_-0.25rem_0.5rem_#ffffff] aria-pressed:shadow-[inset_0.25rem_0.25rem_0.5rem_#a3b1c6,inset_-0.25rem_-0.25rem_0.5rem_#ffffff] aria-pressed:text-indigo-500"
+                    >
+                      <i class="fa-solid fa-forward" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </article>
@@ -166,35 +266,138 @@
                 >designodex.app/neo-brutalism</span
               >
             </div>
-            <div data-body class="min-h-0 flex-1 overflow-y-auto p-6">
-              <div
-                data-pop
-                class="flex h-32 -rotate-2 items-center justify-center border-4 border-black bg-[#a3e7fc] shadow-[0.25rem_0.25rem_0_#000000]"
-              >
-                <img
-                  src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Rocket/Flat/rocket_flat.svg"
-                  alt=""
-                  class="size-20 rotate-12"
-                />
+            <div
+              data-body
+              class="grid min-h-0 flex-1 gap-6 overflow-y-auto sm:grid-cols-5 p-6"
+            >
+              <div class="flex flex-col justify-center sm:col-span-2">
+                <div
+                  data-pop
+                  class="flex h-32 -rotate-2 items-center justify-center border-4 border-black bg-[#a3e7fc] shadow-[0.25rem_0.25rem_0_#000000]"
+                >
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Rocket/Flat/rocket_flat.svg"
+                    alt=""
+                    class="size-20 rotate-12"
+                  />
+                </div>
+                <h3
+                  data-pop
+                  class="mt-6 text-3xl leading-none font-black text-black uppercase"
+                >
+                  Make it
+                  <mark class="bg-[#ffde59] px-1 text-black">loud.</mark>
+                </h3>
+                <p class="mt-3 text-sm/6 font-medium text-black">
+                  Raw outlines, hard shadows and clashing colours. Nothing here
+                  is subtle, and that is the point.
+                </p>
+                <button
+                  type="button"
+                  data-pop
+                  class="mt-5 flex w-fit items-center gap-2 bg-[#ffde59] px-5 py-2.5 border-4 border-black font-black text-black uppercase shadow-[0.25rem_0.25rem_0_#000000] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[0.375rem_0.375rem_0_#000000] active:translate-x-1 active:translate-y-1 active:shadow-none"
+                >
+                  Launch it
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
               </div>
-              <h3
-                data-pop
-                class="mt-6 text-3xl leading-none font-black text-black uppercase"
+              <div
+                class="grid grid-cols-2 content-center gap-4 sm:col-span-3 text-black"
               >
-                Make it <mark class="bg-[#ffde59] px-1 text-black">loud.</mark>
-              </h3>
-              <p class="mt-3 text-sm/6 font-medium text-black">
-                Raw outlines, hard shadows and clashing colours. Nothing here is
-                subtle, and that is the point.
-              </p>
-              <button
-                type="button"
-                data-pop
-                class="mt-5 flex items-center gap-2 border-4 border-black bg-[#ffde59] px-5 py-2.5 font-black text-black uppercase shadow-[0.25rem_0.25rem_0_#000000] transition-[translate,box-shadow] duration-100 active:translate-x-1 active:translate-y-1 active:shadow-none"
-              >
-                Launch it
-                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-              </button>
+                <div data-pop class="col-span-2 flex gap-3">
+                  <input
+                    type="email"
+                    aria-label="Email address"
+                    placeholder="YOU@LOUD.COM"
+                    class="min-w-0 flex-1 border-4 border-black bg-white px-3 font-mono text-sm font-bold outline-none placeholder:text-black/60 focus:bg-[#ffde59]"
+                  />
+                  <button
+                    type="button"
+                    class="bg-[#4ade80] px-4 py-2 text-sm border-4 border-black font-black text-black uppercase shadow-[0.25rem_0.25rem_0_#000000] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[0.375rem_0.375rem_0_#000000] active:translate-x-1 active:translate-y-1 active:shadow-none"
+                  >
+                    Join
+                  </button>
+                </div>
+                <div
+                  data-pop
+                  class="relative bg-[#ff9ff3] p-4 border-4 border-black shadow-[0.25rem_0.25rem_0_#000000]"
+                >
+                  <span
+                    class="absolute -top-3 -right-2 rotate-6 border-2 border-black bg-white px-2 py-0.5 text-xs font-black uppercase"
+                    >Hot</span
+                  >
+                  <p class="text-sm font-black uppercase">Pro plan</p>
+                  <p class="mt-1 text-4xl font-black">
+                    $9<span class="text-sm">/mo</span>
+                  </p>
+                  <button
+                    type="button"
+                    class="mt-3 w-full bg-white py-1.5 text-sm border-4 border-black font-black text-black uppercase shadow-[0.25rem_0.25rem_0_#000000] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[0.375rem_0.375rem_0_#000000] active:translate-x-1 active:translate-y-1 active:shadow-none"
+                  >
+                    Buy
+                  </button>
+                </div>
+                <fieldset
+                  data-pop
+                  class="bg-white p-4 border-4 border-black shadow-[0.25rem_0.25rem_0_#000000]"
+                >
+                  <legend class="sr-only">To do</legend>
+                  <p aria-hidden="true" class="text-sm font-black uppercase">
+                    To do
+                  </p>
+                  <div class="mt-2 space-y-2 text-sm font-bold">
+                    <label class="flex cursor-pointer items-center gap-2"
+                      ><input
+                        type="checkbox"
+                        checked
+                        class="grid size-5 shrink-0 cursor-pointer appearance-none place-items-center border-2 border-black bg-white before:hidden before:font-black before:text-black before:content-['✕'] checked:bg-[#ff6b6b] checked:before:block"
+                      />Break grid</label
+                    >
+                    <label class="flex cursor-pointer items-center gap-2"
+                      ><input
+                        type="checkbox"
+                        checked
+                        class="grid size-5 shrink-0 cursor-pointer appearance-none place-items-center border-2 border-black bg-white before:hidden before:font-black before:text-black before:content-['✕'] checked:bg-[#ff6b6b] checked:before:block"
+                      />Go bigger</label
+                    >
+                    <label class="flex cursor-pointer items-center gap-2"
+                      ><input
+                        type="checkbox"
+                        class="grid size-5 shrink-0 cursor-pointer appearance-none place-items-center border-2 border-black bg-white before:hidden before:font-black before:text-black before:content-['✕'] checked:bg-[#ff6b6b] checked:before:block"
+                      />Calm down</label
+                    >
+                  </div>
+                </fieldset>
+                <div
+                  data-pop
+                  class="col-span-2 bg-[#60a5fa] p-4 border-4 border-black shadow-[0.25rem_0.25rem_0_#000000]"
+                >
+                  <div
+                    class="flex justify-between text-sm font-black uppercase"
+                  >
+                    <span>Loudness</span><span>90%</span>
+                  </div>
+                  <div class="mt-2 h-6 border-4 border-black bg-white">
+                    <div
+                      class="h-full w-9/10 bg-[repeating-linear-gradient(45deg,#000000_0_0.5rem,#ffde59_0.5rem_1rem)]"
+                    ></div>
+                  </div>
+                </div>
+                <div
+                  data-pop
+                  class="col-span-2 flex flex-wrap gap-2 text-xs font-black uppercase"
+                >
+                  <span class="border-2 border-black bg-[#ffde59] px-2 py-1"
+                    >Raw</span
+                  ><span class="border-2 border-black bg-[#4ade80] px-2 py-1"
+                    >Honest</span
+                  ><span class="border-2 border-black bg-[#ff6b6b] px-2 py-1"
+                    >Unpolished</span
+                  ><span class="border-2 border-black bg-white px-2 py-1"
+                    >Clashing</span
+                  >
+                </div>
+              </div>
             </div>
           </div>
         </article>
@@ -237,13 +440,16 @@
                 >designodex.app/glassmorphism</span
               >
             </div>
-            <div data-body class="min-h-0 flex-1 overflow-y-auto relative p-5">
+            <div
+              data-body
+              class="relative grid min-h-0 flex-1 gap-6 overflow-y-auto sm:grid-cols-5 p-6"
+            >
               <div
-                class="rounded-2xl border border-white/40 bg-white/15 p-5 text-white shadow-lg shadow-purple-900/20 backdrop-blur-xl"
+                class="flex flex-col justify-center p-5 sm:col-span-2 rounded-2xl border border-white/40 bg-white/15 text-white shadow-lg shadow-purple-900/20 backdrop-blur-xl"
               >
                 <div class="flex items-center justify-between">
                   <div data-pop>
-                    <p class="text-sm text-white/80">Lisbon · Now</p>
+                    <p class="text-sm text-white/85">Lisbon · Now</p>
                     <p class="text-5xl font-light">21°</p>
                   </div>
                   <img
@@ -256,17 +462,124 @@
                 <h3 data-pop class="mt-4 text-2xl font-semibold">
                   Frosted &amp; floating
                 </h3>
-                <p class="mt-1.5 text-sm/6 text-white/85">
+                <p class="mt-1.5 text-sm/6 text-white/90">
                   Translucent panels blur whatever sits behind them, like a pane
                   of frosted glass.
                 </p>
                 <button
                   type="button"
                   data-pop
-                  class="mt-4 rounded-full border border-white/50 bg-white/20 px-5 py-2.5 text-sm font-semibold backdrop-blur-md transition hover:bg-white/30 active:scale-95"
+                  class="mt-4 w-fit rounded-full px-5 py-2.5 text-sm relative overflow-hidden border border-white/50 bg-white/20 font-semibold backdrop-blur-md transition duration-500 before:absolute before:inset-y-0 before:left-0 before:w-1/2 before:-translate-x-full before:-skew-x-12 before:bg-linear-to-r before:from-transparent before:via-white/60 before:to-transparent before:transition-[translate] before:duration-700 hover:border-white/80 hover:bg-white/30 hover:before:translate-x-[300%] active:bg-white/45 active:shadow-[inset_0_0_1rem_#ffffff80] active:duration-100"
                 >
                   See forecast
                 </button>
+              </div>
+              <div class="grid grid-cols-2 content-center gap-4 sm:col-span-3">
+                <ul
+                  data-pop
+                  class="col-span-2 flex justify-between p-4 rounded-2xl border border-white/40 bg-white/15 text-white shadow-lg shadow-purple-900/20 backdrop-blur-xl"
+                >
+                  <li class="flex flex-col items-center gap-1.5">
+                    <span class="text-xs text-white/85">1 pm</span
+                    ><img
+                      src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Sun/3D/sun_3d.png"
+                      alt=""
+                      class="size-8"
+                    /><span class="text-sm font-semibold">22°</span>
+                  </li>
+                  <li class="flex flex-col items-center gap-1.5">
+                    <span class="text-xs text-white/85">2 pm</span
+                    ><img
+                      src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Sun/3D/sun_3d.png"
+                      alt=""
+                      class="size-8"
+                    /><span class="text-sm font-semibold">23°</span>
+                  </li>
+                  <li class="flex flex-col items-center gap-1.5">
+                    <span class="text-xs text-white/85">3 pm</span
+                    ><img
+                      src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Sun%20behind%20cloud/3D/sun_behind_cloud_3d.png"
+                      alt=""
+                      class="size-8"
+                    /><span class="text-sm font-semibold">22°</span>
+                  </li>
+                  <li class="flex flex-col items-center gap-1.5">
+                    <span class="text-xs text-white/85">4 pm</span
+                    ><img
+                      src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Cloud%20with%20rain/3D/cloud_with_rain_3d.png"
+                      alt=""
+                      class="size-8"
+                    /><span class="text-sm font-semibold">19°</span>
+                  </li>
+                  <li class="flex flex-col items-center gap-1.5">
+                    <span class="text-xs text-white/85">5 pm</span
+                    ><img
+                      src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Cloud%20with%20rain/3D/cloud_with_rain_3d.png"
+                      alt=""
+                      class="size-8"
+                    /><span class="text-sm font-semibold">18°</span>
+                  </li>
+                </ul>
+                <div
+                  data-pop
+                  class="p-4 rounded-2xl border border-white/40 bg-white/15 text-white shadow-lg shadow-purple-900/20 backdrop-blur-xl"
+                >
+                  <p class="flex items-center gap-2 text-sm text-white/85">
+                    <i class="fa-solid fa-wind" aria-hidden="true"></i>Wind
+                  </p>
+                  <p class="mt-2 text-3xl font-light">
+                    12 <span class="text-sm">km/h</span>
+                  </p>
+                  <p class="mt-1 text-xs text-white/85">
+                    Light breeze from the west
+                  </p>
+                </div>
+                <div
+                  data-pop
+                  class="space-y-3 p-4 text-sm font-medium rounded-2xl border border-white/40 bg-white/15 text-white shadow-lg shadow-purple-900/20 backdrop-blur-xl"
+                >
+                  <label
+                    class="flex cursor-pointer items-center justify-between"
+                    >Rain alerts<input
+                      type="checkbox"
+                      checked
+                      class="relative h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full border border-white/50 bg-white/15 transition duration-500 before:absolute before:top-1/2 before:left-0.5 before:size-4.5 before:-translate-y-1/2 before:rounded-full before:bg-white/90 before:shadow before:transition-[translate] before:duration-500 checked:bg-white/50 checked:before:translate-x-4.5"
+                  /></label>
+                  <label
+                    class="flex cursor-pointer items-center justify-between"
+                    >Night mode<input
+                      type="checkbox"
+                      class="relative h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full border border-white/50 bg-white/15 transition duration-500 before:absolute before:top-1/2 before:left-0.5 before:size-4.5 before:-translate-y-1/2 before:rounded-full before:bg-white/90 before:shadow before:transition-[translate] before:duration-500 checked:bg-white/50 checked:before:translate-x-4.5"
+                  /></label>
+                  <label
+                    class="flex cursor-pointer items-center justify-between"
+                    >Widgets<input
+                      type="checkbox"
+                      checked
+                      class="relative h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full border border-white/50 bg-white/15 transition duration-500 before:absolute before:top-1/2 before:left-0.5 before:size-4.5 before:-translate-y-1/2 before:rounded-full before:bg-white/90 before:shadow before:transition-[translate] before:duration-500 checked:bg-white/50 checked:before:translate-x-4.5"
+                  /></label>
+                </div>
+                <div
+                  data-pop
+                  class="col-span-2 flex items-center gap-3 p-3 rounded-2xl border border-white/40 bg-white/15 text-white shadow-lg shadow-purple-900/20 backdrop-blur-xl"
+                >
+                  <span
+                    class="grid size-10 shrink-0 place-items-center rounded-xl bg-white/25"
+                    ><i class="fa-solid fa-umbrella" aria-hidden="true"></i
+                  ></span>
+                  <p class="min-w-0 flex-1 text-sm">
+                    <span class="block font-semibold">Rain at 4 pm</span
+                    ><span class="text-white/85"
+                      >Take an umbrella with you</span
+                    >
+                  </p>
+                  <button
+                    type="button"
+                    class="rounded-full px-4 py-2 text-xs relative overflow-hidden border border-white/50 bg-white/20 font-semibold backdrop-blur-md transition duration-500 before:absolute before:inset-y-0 before:left-0 before:w-1/2 before:-translate-x-full before:-skew-x-12 before:bg-linear-to-r before:from-transparent before:via-white/60 before:to-transparent before:transition-[translate] before:duration-700 hover:border-white/80 hover:bg-white/30 hover:before:translate-x-[300%] active:bg-white/45 active:shadow-[inset_0_0_1rem_#ffffff80] active:duration-100"
+                  >
+                    Got it
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -304,32 +617,162 @@
             </div>
             <div
               data-body
-              class="min-h-0 flex-1 overflow-y-auto flex flex-col items-center px-6 pt-5 pb-7 text-center"
+              class="grid min-h-0 flex-1 gap-6 overflow-y-auto sm:grid-cols-5 p-6 pt-4"
             >
               <div
-                data-pop
-                class="grid size-32 place-items-center rounded-full bg-[#c8b6ff] shadow-[inset_-0.5rem_-0.5rem_1rem_#9d86e9,inset_0.5rem_0.5rem_1rem_#e6ddff,0.5rem_0.75rem_1.25rem_#9d86e94d]"
+                class="flex flex-col items-center justify-center text-center sm:col-span-2"
               >
-                <img
-                  src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Cupcake/3D/cupcake_3d.png"
-                  alt=""
-                  class="size-20"
-                />
+                <div
+                  data-pop
+                  class="grid size-32 place-items-center rounded-full bg-[#c8b6ff] shadow-[inset_-0.5rem_-0.5rem_1rem_#9d86e9,inset_0.5rem_0.5rem_1rem_#e6ddff,0.5rem_0.75rem_1.25rem_#9d86e94d]"
+                >
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Cupcake/3D/cupcake_3d.png"
+                    alt=""
+                    class="size-20"
+                  />
+                </div>
+                <h3
+                  data-pop
+                  class="mt-5 text-2xl font-extrabold text-[#8a2f5f]"
+                >
+                  Squishy &amp; sweet
+                </h3>
+                <p class="mt-2 text-sm/6 text-[#94406b]">
+                  Puffy shapes with inner highlights and big, soft shadows, like
+                  modelling clay.
+                </p>
+                <button
+                  type="button"
+                  data-pop
+                  class="mt-5 rounded-full px-7 py-3 text-sm font-bold text-[#1f5c3a] bg-[#8fd6a8] shadow-[inset_-0.25rem_-0.375rem_0.5rem_#5fb882,inset_0.25rem_0.25rem_0.5rem_#c9f2d7,0.375rem_0.5rem_1rem_#5fb88259] transition-[scale] duration-500 ease-(--spring) hover:scale-105 active:scale-x-115 active:scale-y-85 active:duration-150"
+                >
+                  Squish me
+                </button>
               </div>
-              <h3 data-pop class="mt-5 text-2xl font-extrabold text-[#8a2f5f]">
-                Squishy &amp; sweet
-              </h3>
-              <p class="mt-2 text-sm/6 text-[#a14a76]">
-                Puffy shapes with inner highlights and big, soft shadows, like
-                modelling clay.
-              </p>
-              <button
-                type="button"
-                data-pop
-                class="mt-5 rounded-full bg-[#8fd6a8] px-7 py-3 text-sm font-bold text-[#1f5c3a] shadow-[inset_-0.25rem_-0.375rem_0.5rem_#5fb882,inset_0.25rem_0.25rem_0.5rem_#c9f2d7,0.375rem_0.5rem_1rem_#5fb88259] transition active:scale-95"
+              <div
+                class="grid grid-cols-2 content-center gap-4 sm:col-span-3 text-[#7a2852]"
               >
-                Squish me
-              </button>
+                <div class="col-span-2 grid grid-cols-4 gap-4">
+                  <button
+                    type="button"
+                    data-pop
+                    aria-label="Doughnut"
+                    class="grid aspect-square w-full place-items-center rounded-3xl bg-[#ffd889] shadow-[inset_-0.25rem_-0.375rem_0.5rem_#eeb040,inset_0.25rem_0.25rem_0.5rem_#fff0cd,0.375rem_0.5rem_1rem_#eeb04059] transition-[scale] duration-500 ease-(--spring) hover:scale-105 active:scale-x-115 active:scale-y-85 active:duration-150"
+                  >
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Doughnut/3D/doughnut_3d.png"
+                      alt=""
+                      class="size-12"
+                    /></button
+                  ><button
+                    type="button"
+                    data-pop
+                    aria-label="Ice cream"
+                    class="grid aspect-square w-full place-items-center rounded-3xl bg-[#a5d8ff] shadow-[inset_-0.25rem_-0.375rem_0.5rem_#68b1ea,inset_0.25rem_0.25rem_0.5rem_#dcf0ff,0.375rem_0.5rem_1rem_#68b1ea59] transition-[scale] duration-500 ease-(--spring) hover:scale-105 active:scale-x-115 active:scale-y-85 active:duration-150"
+                  >
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Ice%20cream/3D/ice_cream_3d.png"
+                      alt=""
+                      class="size-12"
+                    /></button
+                  ><button
+                    type="button"
+                    data-pop
+                    aria-label="Lollipop"
+                    class="grid aspect-square w-full place-items-center rounded-3xl bg-[#ffb3cf] shadow-[inset_-0.25rem_-0.375rem_0.5rem_#ee7fa9,inset_0.25rem_0.25rem_0.5rem_#ffe3ee,0.375rem_0.5rem_1rem_#ee7fa959] transition-[scale] duration-500 ease-(--spring) hover:scale-105 active:scale-x-115 active:scale-y-85 active:duration-150"
+                  >
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Lollipop/3D/lollipop_3d.png"
+                      alt=""
+                      class="size-12"
+                    /></button
+                  ><button
+                    type="button"
+                    data-pop
+                    aria-label="Teddy bear"
+                    class="grid aspect-square w-full place-items-center rounded-3xl bg-[#c8b6ff] shadow-[inset_-0.25rem_-0.375rem_0.5rem_#9d86e9,inset_0.25rem_0.25rem_0.5rem_#e6ddff,0.375rem_0.5rem_1rem_#9d86e959] transition-[scale] duration-500 ease-(--spring) hover:scale-105 active:scale-x-115 active:scale-y-85 active:duration-150"
+                  >
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Teddy%20bear/3D/teddy_bear_3d.png"
+                      alt=""
+                      class="size-12"
+                    />
+                  </button>
+                </div>
+                <label
+                  data-pop
+                  class="flex cursor-pointer items-center justify-between rounded-3xl p-4 text-sm font-bold bg-[#ffb3cf] shadow-[inset_-0.25rem_-0.375rem_0.5rem_#ee7fa9,inset_0.25rem_0.25rem_0.5rem_#ffe3ee,0.375rem_0.5rem_1rem_#ee7fa959]"
+                  >Extra soft<input
+                    type="checkbox"
+                    checked
+                    class="relative h-9 w-16 shrink-0 cursor-pointer appearance-none rounded-full bg-[#f7bcd5] shadow-[inset_0.125rem_0.25rem_0.5rem_#d9789f] transition-colors duration-300 before:absolute before:top-1 before:left-1 before:size-7 before:rounded-full before:bg-white before:shadow-[inset_-0.125rem_-0.1875rem_0.25rem_#e5c4d2,0.125rem_0.125rem_0.25rem_#d9789f80] before:transition-[translate] before:duration-700 before:ease-(--spring) checked:bg-[#8fd6a8] checked:shadow-[inset_0.125rem_0.25rem_0.5rem_#4fa873] checked:before:translate-x-7"
+                /></label>
+                <div
+                  data-pop
+                  class="flex items-center justify-between rounded-3xl p-3 text-lg font-extrabold bg-[#a5d8ff] shadow-[inset_-0.25rem_-0.375rem_0.5rem_#68b1ea,inset_0.25rem_0.25rem_0.5rem_#dcf0ff,0.375rem_0.5rem_1rem_#68b1ea59]"
+                >
+                  <button
+                    type="button"
+                    aria-label="Fewer"
+                    class="grid size-10 place-items-center rounded-full text-sm bg-[#ffb3cf] shadow-[inset_-0.25rem_-0.375rem_0.5rem_#ee7fa9,inset_0.25rem_0.25rem_0.5rem_#ffe3ee,0.375rem_0.5rem_1rem_#ee7fa959] transition-[scale] duration-500 ease-(--spring) hover:scale-105 active:scale-x-115 active:scale-y-85 active:duration-150"
+                  >
+                    <i class="fa-solid fa-minus" aria-hidden="true"></i></button
+                  >3<button
+                    type="button"
+                    aria-label="More"
+                    class="grid size-10 place-items-center rounded-full text-sm bg-[#8fd6a8] shadow-[inset_-0.25rem_-0.375rem_0.5rem_#5fb882,inset_0.25rem_0.25rem_0.5rem_#c9f2d7,0.375rem_0.5rem_1rem_#5fb88259] transition-[scale] duration-500 ease-(--spring) hover:scale-105 active:scale-x-115 active:scale-y-85 active:duration-150"
+                  >
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <fieldset
+                  data-pop
+                  class="col-span-2 flex gap-3 rounded-full bg-[#f7bcd5] p-2 text-sm font-bold shadow-[inset_0.125rem_0.25rem_0.5rem_#d9789f]"
+                >
+                  <legend class="sr-only">Flavour</legend>
+                  <label
+                    class="flex-1 cursor-pointer rounded-full py-2 text-center transition-[scale] duration-500 ease-(--spring) active:scale-90 has-checked:bg-white has-checked:shadow-[inset_-0.125rem_-0.25rem_0.375rem_#e5c4d2,0.125rem_0.25rem_0.5rem_#d9789f80] has-focus-visible:outline-2"
+                    ><input
+                      type="radio"
+                      name="flavour"
+                      class="sr-only"
+                      checked
+                    />Berry</label
+                  ><label
+                    class="flex-1 cursor-pointer rounded-full py-2 text-center transition-[scale] duration-500 ease-(--spring) active:scale-90 has-checked:bg-white has-checked:shadow-[inset_-0.125rem_-0.25rem_0.375rem_#e5c4d2,0.125rem_0.25rem_0.5rem_#d9789f80] has-focus-visible:outline-2"
+                    ><input
+                      type="radio"
+                      name="flavour"
+                      class="sr-only"
+                    />Vanilla</label
+                  ><label
+                    class="flex-1 cursor-pointer rounded-full py-2 text-center transition-[scale] duration-500 ease-(--spring) active:scale-90 has-checked:bg-white has-checked:shadow-[inset_-0.125rem_-0.25rem_0.375rem_#e5c4d2,0.125rem_0.25rem_0.5rem_#d9789f80] has-focus-visible:outline-2"
+                    ><input
+                      type="radio"
+                      name="flavour"
+                      class="sr-only"
+                    />Mint</label
+                  >
+                </fieldset>
+                <div
+                  data-pop
+                  class="col-span-2 rounded-3xl p-5 bg-[#ffd889] shadow-[inset_-0.25rem_-0.375rem_0.5rem_#eeb040,inset_0.25rem_0.25rem_0.5rem_#fff0cd,0.375rem_0.5rem_1rem_#eeb04059]"
+                >
+                  <div
+                    class="flex justify-between text-sm font-bold text-[#70450a]"
+                  >
+                    <span>Baking your batch</span><span>70%</span>
+                  </div>
+                  <div
+                    class="mt-3 h-6 rounded-full bg-[#f3c263] p-1 shadow-[inset_0.125rem_0.25rem_0.375rem_#c98d1f]"
+                  >
+                    <div
+                      class="h-full w-7/10 rounded-full bg-[#ff8fab] shadow-[inset_-0.125rem_-0.1875rem_0.25rem_#e0607f,inset_0.125rem_0.125rem_0.25rem_#ffd1dc]"
+                    ></div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </article>
@@ -368,37 +811,137 @@
             </div>
             <div data-body class="min-h-0 flex-1 overflow-y-auto p-3">
               <div
-                class="rounded-lg border-2 border-dashed border-[#c9a36b] bg-linear-to-b from-[#7a4b2a] to-[#5b3519] p-5 shadow-[inset_0_0.125rem_0.375rem_#00000088]"
+                class="grid min-h-full gap-6 rounded-lg border-2 border-dashed border-[#c9a36b] bg-linear-to-b from-[#7a4b2a] to-[#5b3519] p-5 shadow-[inset_0_0.125rem_0.375rem_#00000088] sm:grid-cols-5"
               >
-                <div
-                  data-pop
-                  class="grid h-32 place-items-center rounded-lg border border-[#6d6d6d] bg-linear-to-b from-[#e2e2e2] to-[#9e9e9e] shadow-[inset_0_0.125rem_0.25rem_#00000066,0_0.0625rem_0_#ffffff40]"
-                >
-                  <img
-                    src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Radio/3D/radio_3d.png"
-                    alt=""
-                    class="size-24 drop-shadow-lg"
-                  />
+                <div class="flex flex-col justify-center sm:col-span-2">
+                  <div
+                    data-pop
+                    class="grid h-32 place-items-center rounded-lg border border-[#6d6d6d] bg-linear-to-b from-[#e2e2e2] to-[#9e9e9e] shadow-[inset_0_0.125rem_0.25rem_#00000066,0_0.0625rem_0_#ffffff40]"
+                  >
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Radio/3D/radio_3d.png"
+                      alt=""
+                      class="size-24 drop-shadow-lg"
+                    />
+                  </div>
+                  <h3
+                    data-pop
+                    class="mt-4 text-2xl font-bold text-[#f7e7c6] text-shadow-[0_0.0625rem_0_#2b1607]"
+                  >
+                    Made to be touched
+                  </h3>
+                  <p
+                    class="mt-1.5 text-sm/6 text-[#ead5ae] text-shadow-[0_0.0625rem_0_#2b1607]"
+                  >
+                    Stitching, bevels and glossy buttons copied from the objects
+                    they stand in for.
+                  </p>
+                  <button
+                    type="button"
+                    data-pop
+                    class="mt-4 w-fit rounded-full px-6 py-2 text-sm border border-[#1b5fae] bg-linear-to-b from-[#9fd8ff] via-[#3a9af0] via-50% to-[#1f74d6] font-bold text-white shadow-[inset_0_0.0625rem_0_#ffffffb3,0_0.125rem_0.25rem_#00000066] text-shadow-[0_-0.0625rem_0_#0d4a91] hover:brightness-110 active:translate-y-0.5 active:from-[#1f74d6] active:via-[#2f88dc] active:to-[#5fb5f5] active:shadow-[inset_0_0.1875rem_0.375rem_#00000080]"
+                  >
+                    Tune in
+                  </button>
                 </div>
-                <h3
-                  data-pop
-                  class="mt-4 text-2xl font-bold text-[#f7e7c6] text-shadow-[0_0.0625rem_0_#2b1607]"
+                <div
+                  class="grid grid-cols-2 content-center gap-4 sm:col-span-3"
                 >
-                  Made to be touched
-                </h3>
-                <p
-                  class="mt-1.5 text-sm/6 text-[#ead5ae] text-shadow-[0_0.0625rem_0_#2b1607]"
-                >
-                  Stitching, bevels and glossy buttons copied from the objects
-                  they stand in for.
-                </p>
-                <button
-                  type="button"
-                  data-pop
-                  class="mt-4 rounded-full border border-[#1b5fae] bg-linear-to-b from-[#9fd8ff] via-[#3a9af0] via-50% to-[#1f74d6] px-6 py-2 text-sm font-bold text-white shadow-[inset_0_0.0625rem_0_#ffffffb3,0_0.125rem_0.25rem_#00000066] text-shadow-[0_-0.0625rem_0_#0d4a91] active:from-[#5fb5f5] active:to-[#185fb3]"
-                >
-                  Tune in
-                </button>
+                  <div
+                    data-pop
+                    class="col-span-2 rounded-lg border border-black bg-linear-to-b from-[#20301c] to-[#31462a] p-3 font-mono text-[#c8f59a] shadow-[inset_0_0.1875rem_0.5rem_#000000,0_0.0625rem_0_#ffffff40] text-shadow-[0_0_0.375rem_#a3e635]"
+                  >
+                    <div class="flex items-end justify-between">
+                      <span class="text-3xl font-bold">98.6</span
+                      ><span class="text-sm">FM · STEREO</span>
+                    </div>
+                    <div
+                      aria-hidden="true"
+                      class="mt-2 h-3 bg-[repeating-linear-gradient(90deg,#c8f59a_0_0.0625rem,transparent_0.0625rem_0.625rem)] opacity-70"
+                    ></div>
+                  </div>
+                  <div
+                    data-pop
+                    class="flex items-center justify-around rounded-lg p-2 sm:p-3 border border-[#6d6d6d] bg-linear-to-b from-[#e2e2e2] to-[#9e9e9e] shadow-[inset_0_0.0625rem_0_#ffffffcc,0_0.125rem_0.375rem_#00000080]"
+                  >
+                    <div class="flex flex-col items-center gap-2">
+                      <div
+                        class="relative size-13 sm:size-16 rotate-45 rounded-full border border-[#444444] bg-[conic-gradient(#f5f5f5,#8d8d8d,#f5f5f5,#8d8d8d,#f5f5f5)] shadow-[0_0.25rem_0.5rem_#00000099,inset_0_0_0_0.25rem_#ffffff55]"
+                      >
+                        <span
+                          class="absolute top-1.5 left-1/2 h-4 w-1 -translate-x-1/2 rounded-full bg-[#c0261c]"
+                        ></span>
+                      </div>
+                      <span
+                        class="text-xs font-bold text-[#333333] text-shadow-[0_0.0625rem_0_#ffffff]"
+                        >Volume</span
+                      >
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                      <div
+                        class="relative size-13 sm:size-16 -rotate-45 rounded-full border border-[#444444] bg-[conic-gradient(#f5f5f5,#8d8d8d,#f5f5f5,#8d8d8d,#f5f5f5)] shadow-[0_0.25rem_0.5rem_#00000099,inset_0_0_0_0.25rem_#ffffff55]"
+                      >
+                        <span
+                          class="absolute top-1.5 left-1/2 h-4 w-1 -translate-x-1/2 rounded-full bg-[#c0261c]"
+                        ></span>
+                      </div>
+                      <span
+                        class="text-xs font-bold text-[#333333] text-shadow-[0_0.0625rem_0_#ffffff]"
+                        >Tone</span
+                      >
+                    </div>
+                  </div>
+                  <div
+                    data-pop
+                    class="rounded-sm bg-[#fff3a6] bg-[repeating-linear-gradient(transparent_0_1.375rem,#7fb3d5_1.375rem_1.4375rem)] px-3 pt-1 text-sm/[1.4375rem] text-[#4a3b10] shadow-[0_0.375rem_0.625rem_-0.125rem_#00000099]"
+                  >
+                    <p class="font-bold">Presets</p>
+                    <p>1. Jazz hour</p>
+                    <p>2. News</p>
+                    <p>3. Old records</p>
+                  </div>
+                  <div
+                    data-pop
+                    class="col-span-2 flex items-center gap-3 rounded-lg p-3 border border-[#6d6d6d] bg-linear-to-b from-[#e2e2e2] to-[#9e9e9e] shadow-[inset_0_0.0625rem_0_#ffffffcc,0_0.125rem_0.375rem_#00000080]"
+                  >
+                    <button
+                      type="button"
+                      aria-label="Rewind"
+                      class="h-11 flex-1 rounded-md border border-[#4e4e4e] bg-linear-to-b from-[#fafafa] to-[#b4b4b4] text-[#333333] shadow-[inset_0_0.0625rem_0_#ffffff,0_0.1875rem_0_#5e5e5e,0_0.25rem_0.375rem_#00000080] hover:from-white hover:to-[#c4c4c4] active:translate-y-0.75 active:from-[#b4b4b4] active:to-[#dedede] active:shadow-[inset_0_0.125rem_0.25rem_#00000080] aria-pressed:translate-y-0.75 aria-pressed:from-[#b4b4b4] aria-pressed:to-[#dedede] aria-pressed:text-[#a01212] aria-pressed:shadow-[inset_0_0.125rem_0.25rem_#00000080]"
+                    >
+                      <i
+                        class="fa-solid fa-backward"
+                        aria-hidden="true"
+                      ></i></button
+                    ><button
+                      type="button"
+                      aria-label="Play"
+                      aria-pressed="false"
+                      class="h-11 flex-1 rounded-md border border-[#4e4e4e] bg-linear-to-b from-[#fafafa] to-[#b4b4b4] text-[#333333] shadow-[inset_0_0.0625rem_0_#ffffff,0_0.1875rem_0_#5e5e5e,0_0.25rem_0.375rem_#00000080] hover:from-white hover:to-[#c4c4c4] active:translate-y-0.75 active:from-[#b4b4b4] active:to-[#dedede] active:shadow-[inset_0_0.125rem_0.25rem_#00000080] aria-pressed:translate-y-0.75 aria-pressed:from-[#b4b4b4] aria-pressed:to-[#dedede] aria-pressed:text-[#a01212] aria-pressed:shadow-[inset_0_0.125rem_0.25rem_#00000080]"
+                    >
+                      <i
+                        class="fa-solid fa-play"
+                        aria-hidden="true"
+                      ></i></button
+                    ><button
+                      type="button"
+                      aria-label="Fast forward"
+                      class="h-11 flex-1 rounded-md border border-[#4e4e4e] bg-linear-to-b from-[#fafafa] to-[#b4b4b4] text-[#333333] shadow-[inset_0_0.0625rem_0_#ffffff,0_0.1875rem_0_#5e5e5e,0_0.25rem_0.375rem_#00000080] hover:from-white hover:to-[#c4c4c4] active:translate-y-0.75 active:from-[#b4b4b4] active:to-[#dedede] active:shadow-[inset_0_0.125rem_0.25rem_#00000080] aria-pressed:translate-y-0.75 aria-pressed:from-[#b4b4b4] aria-pressed:to-[#dedede] aria-pressed:text-[#a01212] aria-pressed:shadow-[inset_0_0.125rem_0.25rem_#00000080]"
+                    >
+                      <i
+                        class="fa-solid fa-forward"
+                        aria-hidden="true"
+                      ></i></button
+                    ><button
+                      type="button"
+                      aria-label="Record"
+                      aria-pressed="false"
+                      class="h-11 flex-1 rounded-md border border-[#4e4e4e] bg-linear-to-b from-[#fafafa] to-[#b4b4b4] text-[#333333] shadow-[inset_0_0.0625rem_0_#ffffff,0_0.1875rem_0_#5e5e5e,0_0.25rem_0.375rem_#00000080] hover:from-white hover:to-[#c4c4c4] active:translate-y-0.75 active:from-[#b4b4b4] active:to-[#dedede] active:shadow-[inset_0_0.125rem_0.25rem_#00000080] aria-pressed:translate-y-0.75 aria-pressed:from-[#b4b4b4] aria-pressed:to-[#dedede] aria-pressed:text-[#a01212] aria-pressed:shadow-[inset_0_0.125rem_0.25rem_#00000080]"
+                    >
+                      <i class="fa-solid fa-circle" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -432,42 +975,129 @@
             </div>
             <div
               data-body
-              class="min-h-0 flex-1 overflow-y-auto grid grid-cols-5 gap-5 p-6 text-black"
+              class="grid min-h-0 flex-1 gap-8 overflow-y-auto sm:grid-cols-5 p-6 text-black"
             >
-              <div class="col-span-3">
-                <span data-pop class="block h-1.5 w-10 bg-[#e63022]"></span>
-                <h3
-                  data-pop
-                  class="mt-4 text-4xl leading-none font-bold tracking-tighter"
-                >
-                  Less, but better.
-                </h3>
-                <p class="mt-4 text-xs/5 text-black/60">
-                  Flush-left type, generous white space and nothing that does
-                  not earn its place.
-                </p>
+              <div class="flex flex-col justify-between sm:col-span-2">
+                <div>
+                  <span data-pop class="block h-1.5 w-10 bg-[#e63022]"></span>
+                  <h3
+                    data-pop
+                    class="mt-4 text-5xl leading-none font-bold tracking-tighter"
+                  >
+                    Less, but better.
+                  </h3>
+                  <p class="mt-4 text-sm/6 text-black/65">
+                    Flush-left type, generous white space and nothing that does
+                    not earn its place.
+                  </p>
+                </div>
                 <button
                   type="button"
                   data-pop
-                  class="mt-6 flex items-center gap-2 bg-black px-4 py-2.5 text-xs font-bold tracking-widest text-white uppercase transition-colors hover:bg-[#e63022]"
+                  class="group mt-6 flex w-fit items-center gap-2 px-4 py-2.5 text-xs bg-black font-bold tracking-widest text-white uppercase hover:bg-[#e63022] active:bg-white active:text-black active:ring-1 active:ring-black"
                 >
                   Explore
-                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                  <i
+                    class="fa-solid fa-arrow-right group-hover:translate-x-1"
+                    aria-hidden="true"
+                  ></i>
                 </button>
               </div>
-              <figure class="col-span-2 flex flex-col justify-end">
-                <img
-                  data-pop
-                  src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Chair/3D/chair_3d.png"
-                  alt=""
-                  class="w-full grayscale"
-                />
-                <figcaption
-                  class="mt-3 border-t border-black pt-1.5 text-xs font-medium"
-                >
-                  Fig. 1 <span class="text-black/50">Chair</span>
-                </figcaption>
-              </figure>
+              <div class="grid grid-cols-3 content-between gap-6 sm:col-span-3">
+                <figure data-pop class="flex flex-col justify-end">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Chair/3D/chair_3d.png"
+                    alt=""
+                    class="w-full grayscale"
+                  />
+                  <figcaption
+                    class="mt-3 border-t border-black pt-1.5 text-xs font-medium"
+                  >
+                    Fig. 1 <span class="text-black/65">Chair</span>
+                  </figcaption>
+                </figure>
+                <figure data-pop class="flex flex-col justify-end">
+                  <span
+                    class="text-6xl leading-none sm:text-8xl font-bold tracking-tighter"
+                    >Aa</span
+                  >
+                  <figcaption
+                    class="mt-3 border-t border-black pt-1.5 text-xs font-medium"
+                  >
+                    Fig. 2 <span class="text-black/65">Type</span>
+                  </figcaption>
+                </figure>
+                <figure data-pop class="flex flex-col justify-end">
+                  <div class="grid aspect-square grid-cols-2">
+                    <span class="bg-black"></span
+                    ><span class="rounded-full bg-[#e63022]"></span
+                    ><span class="rounded-tr-full bg-[#e63022]"></span
+                    ><span class="rounded-bl-full bg-black"></span>
+                  </div>
+                  <figcaption
+                    class="mt-3 border-t border-black pt-1.5 text-xs font-medium"
+                  >
+                    Fig. 3 <span class="text-black/65">Form</span>
+                  </figcaption>
+                </figure>
+                <ul data-pop class="col-span-3 border-b border-black text-sm">
+                  <li
+                    class="flex items-baseline gap-4 border-t border-black py-2"
+                  >
+                    <span class="w-6 text-[#d42a1d]">01</span
+                    ><span class="flex-1 font-bold">Grid</span
+                    ><span class="text-black/65">12 columns</span>
+                  </li>
+                  <li
+                    class="flex items-baseline gap-4 border-t border-black py-2"
+                  >
+                    <span class="w-6 text-[#d42a1d]">02</span
+                    ><span class="flex-1 font-bold">Type</span
+                    ><span class="text-black/65">One family</span>
+                  </li>
+                  <li
+                    class="flex items-baseline gap-4 border-t border-black py-2"
+                  >
+                    <span class="w-6 text-[#d42a1d]">03</span
+                    ><span class="flex-1 font-bold">Colour</span
+                    ><span class="text-black/65">Black, white, red</span>
+                  </li>
+                  <li
+                    class="flex items-baseline gap-4 border-t border-black py-2"
+                  >
+                    <span class="w-6 text-[#d42a1d]">04</span
+                    ><span class="flex-1 font-bold">Space</span
+                    ><span class="text-black/65">Use more</span>
+                  </li>
+                </ul>
+                <div data-pop class="col-span-3 flex gap-6 text-sm font-bold">
+                  <label
+                    class="cursor-pointer border-b-2 border-transparent pb-0.5 text-black/65 hover:text-black has-checked:border-[#e63022] has-checked:text-black has-focus-visible:outline-2"
+                    ><input
+                      type="radio"
+                      name="swiss"
+                      checked
+                      class="sr-only"
+                    />Work</label
+                  >
+                  <label
+                    class="cursor-pointer border-b-2 border-transparent pb-0.5 text-black/65 hover:text-black has-checked:border-[#e63022] has-checked:text-black has-focus-visible:outline-2"
+                    ><input
+                      type="radio"
+                      name="swiss"
+                      class="sr-only"
+                    />Studio</label
+                  >
+                  <label
+                    class="cursor-pointer border-b-2 border-transparent pb-0.5 text-black/65 hover:text-black has-checked:border-[#e63022] has-checked:text-black has-focus-visible:outline-2"
+                    ><input
+                      type="radio"
+                      name="swiss"
+                      class="sr-only"
+                    />Contact</label
+                  >
+                </div>
+              </div>
             </div>
           </div>
         </article>
